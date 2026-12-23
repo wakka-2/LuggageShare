@@ -102,7 +102,7 @@ export function Header() {
             {isHomePage ? (
               <Link href="/" className="flex items-center gap-2">
                 <div className="w-9 h-9 v2-gradient-primary rounded-2xl flex items-center justify-center shadow-bubble-xs">
-                  <span className="text-white font-bold text-lg">ح</span>
+                  <span className="text-white font-bold text-lg">L</span>
                 </div>
                 <span className="font-extrabold text-xl text-v2-text">{t('nav.appName')}</span>
               </Link>
@@ -162,7 +162,7 @@ export function Header() {
           {/* Logo */}
           <Link href="/" className="hidden md:flex items-center gap-2">
             <div className="w-9 h-9 v2-gradient-primary rounded-2xl flex items-center justify-center shadow-bubble-xs">
-              <span className="text-white font-bold text-lg">ح</span>
+              <span className="text-white font-bold text-lg">L</span>
             </div>
             <span className="font-extrabold text-xl text-v2-text">{t('nav.appName')}</span>
           </Link>

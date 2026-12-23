@@ -26,7 +26,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'LuggageShare - حصتي',
+  title: 'LuggageShare',
   description: 'Share luggage space, save money - شارك أمتعتك، وفر تكاليفك',
   keywords: ['luggage', 'travel', 'shipping', 'Saudi Arabia', 'peer-to-peer'],
   authors: [{ name: 'LuggageShare' }],
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
-    title: 'حصتي',
+    title: 'LuggageShare',
   },
   icons: {
     apple: '/icons/apple-touch-icon.png',
@@ -44,9 +44,9 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: 'LuggageShare - حصتي',
+    title: 'LuggageShare',
     description: 'Share luggage space, save money',
-    url: 'https://luggageshare.com',
+    url: 'https://luggageshare-iota.vercel.app',
     siteName: 'LuggageShare',
     locale: 'ar_SA',
     type: 'website',

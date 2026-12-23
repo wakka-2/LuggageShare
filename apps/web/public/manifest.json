@@ -1,6 +1,6 @@
 {
-  "name": "LuggageShare - حصتي",
-  "short_name": "حصتي",
+  "name": "LuggageShare",
+  "short_name": "LuggageShare",
   "description": "Share luggage space, save money — شارك أمتعتك، وفر تكاليفك",
   "start_url": "/",
   "display": "standalone",

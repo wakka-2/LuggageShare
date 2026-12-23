@@ -1,0 +1,9 @@
+# Vercel project "luggageshare" builds apps/web only (Root Directory = apps/web); deploy from repo root.
+apps/mobile
+apps/api
+graphify-out
+claudedocs
+**/.next
+**/node_modules
+**/*.tsbuildinfo
+.env*

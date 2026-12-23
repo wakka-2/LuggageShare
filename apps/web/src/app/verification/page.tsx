@@ -89,7 +89,11 @@ export default function VerificationPage() {
                 <div className="h-24 bg-white rounded-[22px] shadow-bubble-sm" />
               </div>
             </div>
-          ) : status?.isVerified || submitMutation.isSuccess ? (
+          ) : submitMutation.isSuccess && !status?.isVerified ? (
+            <p role="status" className="py-16 text-center text-lg font-bold text-v2-text">
+              {t('verification.submitSuccess')}
+            </p>
+          ) : status?.isVerified ? (
             /* Verified state */
             <div className="flex flex-col items-center justify-center py-16 text-center">
               <div className="w-28 h-28 rounded-full bg-v2-mint/15 flex items-center justify-center mb-6">
