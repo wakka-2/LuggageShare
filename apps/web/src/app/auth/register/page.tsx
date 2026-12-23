@@ -25,7 +25,6 @@ function GoogleLoginButton({
   onError: (msg: string) => void;
 }) {
   const { t } = useLanguage();
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { useGoogleLogin } = require('@react-oauth/google');
   const googleLogin = useGoogleLogin({
     onSuccess: async (tokenResponse: any) => {

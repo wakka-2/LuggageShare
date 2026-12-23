@@ -25,7 +25,6 @@ function GoogleLoginButton({
 }) {
   const { t } = useLanguage();
   // Lazy-import: only runs when GoogleLoginButton renders (i.e. when GOOGLE_CLIENT_ID is set)
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { useGoogleLogin } = require('@react-oauth/google');
   const googleLogin = useGoogleLogin({
     onSuccess: async (tokenResponse: any) => {

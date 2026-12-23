@@ -22,7 +22,7 @@ concurrency:
 
 env:
   NODE_VERSION: "20"
-  DATABASE_URL: "postgresql://user:password@localhost:5432/testdb?schema=public"
+  DATABASE_URL: "postgresql://postgres:postgres@localhost:5432/luggageshare?schema=public"
   JWT_SECRET: "ci-test-jwt-secret-32-characters!"
   JWT_REFRESH_SECRET: "ci-test-refresh-secret-32-chars!!"
   NODE_ENV: "test"
@@ -32,6 +32,22 @@ jobs:
     name: Typecheck, Lint, Test & Build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
+    # The API integration tests boot the real app against a database
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: luggageshare
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
 
     steps:
       - name: Checkout repository
@@ -73,6 +89,9 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+      - name: Apply database migrations
+        run: cd apps/api && npx prisma migrate deploy
 
       - name: Test
         run: npx turbo run test

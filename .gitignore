@@ -78,3 +78,7 @@ apps/mobile/play-service-account.json
 *.mobileprovision
 *.keystore
 *.jks
+.env*
+!.env.example
+scripts/social-images/out/
+graphify-out/

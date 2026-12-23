@@ -81,7 +81,7 @@ describe('API Integration Tests', () => {
     it('POST /api/v1/auth/google should reject invalid Google token', () => {
       return request(app.getHttpServer())
         .post('/api/v1/auth/google')
-        .send({ idToken: 'invalid-token' })
+        .send({ accessToken: 'invalid-token' })
         .expect(401)
         .expect((res) => {
           // AllExceptionsFilter wraps errors in { error: { ... } }
