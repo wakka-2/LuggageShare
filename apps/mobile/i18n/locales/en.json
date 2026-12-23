@@ -179,7 +179,7 @@
     "tosBody": "By using LuggageShare, you agree to follow our community guidelines and applicable laws. Please review the key terms below before accepting.",
     "tosUserResponsibilities": "You are responsible for ensuring items you carry or send comply with airline and customs regulations.",
     "tosProhibitedItems": "Prohibited items include hazardous materials, illegal goods, and items restricted by airline policy.",
-    "tosPaymentTerms": "Payments are processed through the platform. Carriers receive payment after successful delivery confirmation.",
+    "tosPaymentTerms": "Senders pay the carrier directly by bank transfer and upload the receipt. LuggageShare does not hold the money. A service fee is deducted from the carrier's in-app credit on delivery.",
     "acceptTos": "I Accept the Terms of Service",
     "tosAccepted": "Terms of Service accepted successfully",
     "tosAcceptFailed": "Failed to accept Terms of Service",
@@ -528,7 +528,7 @@
     "isInsured": "Is my item insured?",
     "isInsuredAnswer": "Items are covered by the declared value during transport. We recommend accurately declaring item values when creating a booking.",
     "howGetPaid": "How do I get paid as a carrier?",
-    "howGetPaidAnswer": "Payment is released to your wallet after the sender confirms delivery. You can then transfer the balance to your bank account."
+    "howGetPaidAnswer": "The sender transfers the agreed amount directly to you after you accept the booking, then uploads the receipt. Check that the money has arrived before you confirm the payment. LuggageShare does not hold the money, and a service fee is deducted from your in-app credit on delivery."
   },
   "verification": {
     "identityVerified": "Identity Verified",
