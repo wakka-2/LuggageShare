@@ -19,7 +19,12 @@
     "verified": "Verified",
     "offline": "You are offline",
     "back": "Back",
-    "goBack": "Go Back"
+    "goBack": "Go Back",
+    "goHome": "Go to home",
+    "keepIt": "Keep it",
+    "step": "Step",
+    "next": "Next",
+    "browse": "Browse flights"
   },
   "pwa": {
     "close": "Close",
@@ -102,7 +107,8 @@
     "next": "Next",
     "allTab": "All",
     "offersTab": "Offers",
-    "requestsTab": "Requests"
+    "requestsTab": "Requests",
+    "goHome": "Home"
   },
   "status": {
     "pending": "Pending",
@@ -129,7 +135,10 @@
     "statusInTransit": "In Transit",
     "statusDelivered": "Delivered",
     "statusRejected": "Rejected",
-    "statusCancelled": "Cancelled"
+    "statusCancelled": "Cancelled",
+    "bookingsTab": "Bookings",
+    "flightsTab": "My flights",
+    "offersTab": "My offers"
   },
   "messages": {
     "title": "Messages",
@@ -322,6 +331,7 @@
     "paymentConfirmed": "Payment confirmed",
     "paymentAwaitingConfirmation": "Awaiting confirmation",
     "paymentNotPaid": "Not paid yet",
+    "viewReceipt": "View receipt",
     "bookingDate": "Booking Date",
     "pricePerKg": "Price per kg",
     "currency": "Currency",
@@ -541,7 +551,11 @@
     "reservations": "Reservations",
     "signInToBook": "Sign in to book",
     "switchLang": "عربي",
-    "appName": "LuggageShare"
+    "appName": "LuggageShare",
+    "home": "Home",
+    "back": "Back",
+    "booking": "Booking",
+    "listing": "Trip"
   },
   "reservations": {
     "title": "Reservations",
@@ -567,7 +581,8 @@
     "connected": "Connected",
     "disconnected": "Disconnected",
     "typing": "Typing...",
-    "sendImage": "Send image"
+    "sendImage": "Send image",
+    "messagePlaceholder": "Type a message…"
   },
   "wp": {
     "back": "Back",
@@ -759,7 +774,9 @@
     "paymentStatusInTransit": "In Transit",
     "paymentStatusDelivered": "Delivered",
     "paymentStatusCancelled": "Cancelled",
-    "reviewsDesc": "See your ratings and feedback"
+    "reviewsDesc": "See your ratings and feedback",
+    "settingsDesc": "Language and notifications",
+    "verificationDesc": "Verify your identity"
   },
   "dispute": {
     "title": "File a Dispute",
@@ -864,7 +881,8 @@
     "viewMyFlights": "View My Flights",
     "create": "Post a Flight",
     "post": "Post Flight",
-    "next": "Next"
+    "next": "Next",
+    "noFlightsDesc": "Post a flight to start receiving offers from senders."
   },
   "offer": {
     "myOffers": "My Offers",
@@ -910,7 +928,21 @@
     "priceRequired": "Please enter your offered price",
     "submitted": "Offer Submitted!",
     "submittedDescription": "Your offer has been sent to the carrier. You'll be notified when it's accepted.",
-    "submitOfferBtn": "Submit Offer"
+    "submitOfferBtn": "Submit Offer",
+    "noOffersDesc": "Browse flights and make an offer to start shipping.",
+    "bookingCreated": "Booking created",
+    "viewFlight": "View flight",
+    "awaitingResponse": "Awaiting the traveler's response",
+    "acceptConfirm": "Accept this offer and create a booking?",
+    "rejectConfirm": "Reject this offer?",
+    "senderNote": "Sender note",
+    "chatEmpty": "No messages yet. Start negotiating with the other party.",
+    "closed": "This offer is closed. Chat is read-only.",
+    "itemPhotos": "Item photos (optional)",
+    "addPhoto": "Add",
+    "photoHint": "Add up to 3 photos of your items to help the carrier",
+    "photoUploadError": "Upload failed",
+    "ownFlightError": "You can't make an offer on your own flight."
   },
   "wizard": {
     "routeTitle": "Where are you traveling?",

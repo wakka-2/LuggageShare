@@ -19,7 +19,12 @@
     "verified": "موثق",
     "offline": "أنت غير متصل بالإنترنت",
     "back": "رجوع",
-    "goBack": "العودة"
+    "goBack": "العودة",
+    "goHome": "الذهاب للرئيسية",
+    "keepIt": "إبقاء",
+    "step": "الخطوة",
+    "next": "التالي",
+    "browse": "تصفح الرحلات"
   },
   "pwa": {
     "close": "إغلاق",
@@ -102,7 +107,8 @@
     "next": "التالي",
     "allTab": "الكل",
     "offersTab": "عروض",
-    "requestsTab": "طلبات"
+    "requestsTab": "طلبات",
+    "goHome": "الصفحة الرئيسية"
   },
   "status": {
     "pending": "قيد الانتظار",
@@ -129,7 +135,10 @@
     "statusInTransit": "قيد الشحن",
     "statusDelivered": "تم التوصيل",
     "statusRejected": "مرفوض",
-    "statusCancelled": "ملغي"
+    "statusCancelled": "ملغي",
+    "bookingsTab": "الحجوزات",
+    "flightsTab": "رحلاتي",
+    "offersTab": "عروضي"
   },
   "messages": {
     "title": "الرسائل",
@@ -304,7 +313,7 @@
     "confirmDelivery": "تأكيد التوصيل",
     "confirmDeliveryMessage": "هل تؤكد أنك سلمت الأغراض للمستلم?",
     "confirmPaymentTitle": "تأكيد استلام الدفع",
-    "confirmPaymentMessage": "هل تؤكد أنك استلمت الدفع من المرسل?",
+    "confirmPaymentMessage": "هل تؤكد أنك استلمت الدفع من المرسل؟",
     "addItemsHint": "أضف الأغراض التي تريد إرسالها مع الصور",
     "itemNumber": "غرض {{number}}",
     "itemNamePlaceholder": "اسم الغرض (مثال: جاكيت شتوي)",
@@ -322,6 +331,7 @@
     "paymentConfirmed": "تم تأكيد الدفع",
     "paymentAwaitingConfirmation": "بانتظار التأكيد",
     "paymentNotPaid": "لم يتم الدفع بعد",
+    "viewReceipt": "عرض الإيصال",
     "bookingDate": "تاريخ الحجز",
     "pricePerKg": "سعر الكيلو",
     "currency": "العملة",
@@ -541,7 +551,11 @@
     "reservations": "الحجوزات",
     "signInToBook": "سجل دخولك للحجز",
     "switchLang": "EN",
-    "appName": "LuggageShare"
+    "appName": "LuggageShare",
+    "home": "الرئيسية",
+    "back": "رجوع",
+    "booking": "الحجز",
+    "listing": "الرحلة"
   },
   "reservations": {
     "title": "الحجوزات",
@@ -567,7 +581,8 @@
     "connected": "متصل",
     "disconnected": "غير متصل",
     "typing": "يكتب...",
-    "sendImage": "إرسال صورة"
+    "sendImage": "إرسال صورة",
+    "messagePlaceholder": "اكتب رسالة…"
   },
   "wp": {
     "back": "العودة",
@@ -759,7 +774,9 @@
     "paymentStatusInTransit": "قيد التوصيل",
     "paymentStatusDelivered": "تم التوصيل",
     "paymentStatusCancelled": "ملغي",
-    "reviewsDesc": "اطلع على تقييماتك وآراء المستخدمين"
+    "reviewsDesc": "اطلع على تقييماتك وآراء المستخدمين",
+    "settingsDesc": "اللغة والإشعارات",
+    "verificationDesc": "توثيق هويتك"
   },
   "dispute": {
     "title": "بلاغ نزاع",
@@ -864,7 +881,8 @@
     "viewMyFlights": "عرض رحلاتي",
     "create": "نشر رحلة",
     "post": "نشر الرحلة",
-    "next": "التالي"
+    "next": "التالي",
+    "noFlightsDesc": "انشر رحلة لتبدأ باستقبال عروض المرسلين."
   },
   "offer": {
     "myOffers": "عروضي",
@@ -910,7 +928,21 @@
     "priceRequired": "يرجى إدخال السعر المعروض",
     "submitted": "تم تقديم العرض!",
     "submittedDescription": "تم إرسال عرضك للناقل. سيتم إشعارك عند قبوله.",
-    "submitOfferBtn": "تقديم العرض"
+    "submitOfferBtn": "تقديم العرض",
+    "noOffersDesc": "تصفح الرحلات وقدّم عرضاً لتبدأ الإرسال.",
+    "bookingCreated": "تم إنشاء الحجز",
+    "viewFlight": "عرض الرحلة",
+    "awaitingResponse": "بانتظار رد المسافر",
+    "acceptConfirm": "قبول هذا العرض وإنشاء حجز؟",
+    "rejectConfirm": "رفض هذا العرض؟",
+    "senderNote": "ملاحظة المرسل",
+    "chatEmpty": "لا توجد رسائل بعد. ابدأ التفاوض مع الطرف الآخر.",
+    "closed": "هذا العرض مغلق. المحادثة للقراءة فقط.",
+    "itemPhotos": "صور الأغراض (اختياري)",
+    "addPhoto": "إضافة",
+    "photoHint": "أضف حتى 3 صور لأغراضك لمساعدة الناقل",
+    "photoUploadError": "فشل رفع الصورة",
+    "ownFlightError": "لا يمكنك تقديم عرض على رحلتك."
   },
   "wizard": {
     "routeTitle": "إلى أين تسافر؟",
