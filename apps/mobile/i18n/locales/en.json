@@ -528,7 +528,7 @@
     "isInsured": "Is my item insured?",
     "isInsuredAnswer": "Items are covered by the declared value during transport. We recommend accurately declaring item values when creating a booking.",
     "howGetPaid": "How do I get paid as a carrier?",
-    "howGetPaidAnswer": "The sender transfers the agreed amount directly to you after you accept the booking, then uploads the receipt. Check that the money has arrived before you confirm the payment. LuggageShare does not hold the money, and a service fee is deducted from your in-app credit on delivery."
+    "howGetPaidAnswer": "The sender transfers the agreed amount directly to you after you accept the booking, then uploads the receipt. Check that the money has arrived before you take the items. LuggageShare does not hold the money, and a service fee is deducted from your in-app credit on delivery."
   },
   "verification": {
     "identityVerified": "Identity Verified",
