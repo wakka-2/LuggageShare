@@ -195,6 +195,12 @@ describe('NotificationsService', () => {
       expect(mockedAxios.post).not.toHaveBeenCalled();
     });
 
+    it('should not reject when the database write fails (callers do not await it)', async () => {
+      prisma.notification.create.mockRejectedValue(new Error('db down'));
+
+      await expect(service.sendPushNotification(USER_ID, 'T', 'B')).resolves.toBeUndefined();
+    });
+
     it('should not throw when Expo API fails', async () => {
       prisma.pushToken.findMany.mockResolvedValue([
         { token: 'ExponentPushToken[aaa]', platform: 'ios' },

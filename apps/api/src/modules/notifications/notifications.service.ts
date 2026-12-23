@@ -90,46 +90,54 @@ export class NotificationsService {
     data?: Record<string, any>,
     options: { persist?: boolean } = {}
   ) {
-    // Record the in-app notification by default — users without a push token
-    // (push disabled, permission denied, FCM not configured) still see it in
-    // the notifications list. Chat messages pass persist:false: the Messages
-    // tab already tracks unread messages, so they would only flood the list.
-    if (options.persist !== false) {
-      await this.prisma.notification.create({
-        data: {
-          userId,
-          title,
-          body,
-          data: data || {},
-        },
+    // Callers don't await this, so a rejection here would crash the process.
+    try {
+      // Record the in-app notification by default — users without a push token
+      // (push disabled, permission denied, FCM not configured) still see it in
+      // the notifications list. Chat messages pass persist:false: the Messages
+      // tab already tracks unread messages, so they would only flood the list.
+      if (options.persist !== false) {
+        await this.prisma.notification.create({
+          data: {
+            userId,
+            title,
+            body,
+            data: data || {},
+          },
+        });
+      }
+
+      // Respect the user's push preference (Settings → Push notifications).
+      const settings = await this.prisma.userSettings.findUnique({
+        where: { userId },
+        select: { notifications: true },
       });
+      if (settings?.notifications === false) {
+        return;
+      }
+
+      const pushTokens = await this.prisma.pushToken.findMany({
+        where: { userId },
+      });
+
+      if (pushTokens.length === 0) {
+        return;
+      }
+
+      // explicit any — no generated Prisma types in CI
+      const webTokens = pushTokens.filter((pt: any) => pt.platform === 'web');
+      const nativeTokens = pushTokens.filter((pt: any) => pt.platform !== 'web');
+
+      await Promise.all([
+        this.sendWebPush(webTokens, title, body, data),
+        this.sendExpoPush(nativeTokens, title, body, data),
+      ]);
+    } catch (error) {
+      this.logger.error(
+        'Failed to deliver notification',
+        error instanceof Error ? error.stack : error
+      );
     }
-
-    // Respect the user's push preference (Settings → Push notifications).
-    const settings = await this.prisma.userSettings.findUnique({
-      where: { userId },
-      select: { notifications: true },
-    });
-    if (settings?.notifications === false) {
-      return;
-    }
-
-    const pushTokens = await this.prisma.pushToken.findMany({
-      where: { userId },
-    });
-
-    if (pushTokens.length === 0) {
-      return;
-    }
-
-    // explicit any — no generated Prisma types in CI
-    const webTokens = pushTokens.filter((pt: any) => pt.platform === 'web');
-    const nativeTokens = pushTokens.filter((pt: any) => pt.platform !== 'web');
-
-    await Promise.all([
-      this.sendWebPush(webTokens, title, body, data),
-      this.sendExpoPush(nativeTokens, title, body, data),
-    ]);
   }
 
   private async sendWebPush(
@@ -201,7 +209,11 @@ export class NotificationsService {
   }
 
   async sendTestNotification(userId: string) {
-    await this.sendPushNotification(userId, 'حصتي', 'هذا إشعار تجريبي - الإشعارات تعمل بنجاح!');
+    await this.sendPushNotification(
+      userId,
+      'LuggageShare',
+      'هذا إشعار تجريبي - الإشعارات تعمل بنجاح!'
+    );
     return { success: true };
   }
 }

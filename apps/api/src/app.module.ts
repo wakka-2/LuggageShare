@@ -20,6 +20,7 @@ import { TicketsModule } from './modules/tickets/tickets.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { RealtimeModule } from './common/realtime/realtime.module';
 import { HealthController } from './health.controller';
+import { StatsController } from './stats.controller';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard } from '@nestjs/throttler';
 
@@ -107,7 +108,7 @@ import { ThrottlerGuard } from '@nestjs/throttler';
     UploadsModule,
     TicketsModule,
   ],
-  controllers: [HealthController],
+  controllers: [HealthController, StatsController],
   providers: [
     {
       provide: APP_GUARD,
