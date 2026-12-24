@@ -16,6 +16,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { useLanguage } from '@/providers/LanguageProvider';
 import apiClient from '@/lib/api';
+import { SOCIAL_LINKS } from '@/lib/social';
 
 const CATEGORIES = ['general', 'bug', 'billing', 'account', 'safety'] as const;
 
@@ -243,8 +244,20 @@ export default function ContactPage() {
               <MessageSquare className="w-5 h-5 text-green-500" />
             </div>
             <h3 className="font-bold text-v2-text text-sm mb-1">{t('pages.contactSocial')}</h3>
-            <p className="text-v2-text-soft text-xs">{t('pages.contactTwitter')}</p>
-            <p className="text-v2-text-soft text-xs">{t('pages.contactInstagram')}</p>
+            {SOCIAL_LINKS.map((s) => (
+              <p key={s.href} className="text-v2-text-soft text-xs py-0.5">
+                {t(s.labelKey)}:{' '}
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  dir="ltr"
+                  className="text-v2-primary font-semibold hover:underline"
+                >
+                  {s.handle}
+                </a>
+              </p>
+            ))}
           </div>
         </div>
       </main>
