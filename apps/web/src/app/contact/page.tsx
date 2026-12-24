@@ -224,10 +224,10 @@ export default function ContactPage() {
             <h3 className="font-bold text-v2-text text-sm mb-1">{t('pages.contactEmail')}</h3>
             <p className="text-v2-text-soft text-xs mb-2">{t('pages.ticketOrEmail')}</p>
             <a
-              href="mailto:help@luggageshare.com"
+              href="mailto:luggageshare5@gmail.com"
               className="text-v2-primary text-sm font-semibold hover:underline"
             >
-              help@luggageshare.com
+              luggageshare5@gmail.com
             </a>
           </div>
 

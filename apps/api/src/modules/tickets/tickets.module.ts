@@ -3,6 +3,7 @@ import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TicketsController } from './tickets.controller';
 import { TicketsService } from './tickets.service';
+import { SupportMailer } from './support-mailer';
 
 @Module({
   imports: [
@@ -15,7 +16,7 @@ import { TicketsService } from './tickets.service';
     }),
   ],
   controllers: [TicketsController],
-  providers: [TicketsService],
+  providers: [TicketsService, SupportMailer],
   exports: [TicketsService],
 })
 export class TicketsModule {}

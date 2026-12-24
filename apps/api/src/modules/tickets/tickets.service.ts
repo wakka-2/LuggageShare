@@ -1,18 +1,25 @@
 import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
+import { SupportMailer } from './support-mailer';
 import { CreateTicketDto } from './dto/create-ticket.dto';
 
 @Injectable()
 export class TicketsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly mailer: SupportMailer
+  ) {}
 
   async create(dto: CreateTicketDto, userId?: string) {
-    return this.prisma.ticket.create({
+    const ticket = await this.prisma.ticket.create({
       data: {
         ...dto,
         userId: userId || null,
       },
     });
+    // Awaited because serverless functions stop once the response is sent
+    await this.mailer.notify(ticket);
+    return ticket;
   }
 
   async findByUser(userId: string) {
