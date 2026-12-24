@@ -53,6 +53,8 @@ import { ThrottlerGuard } from '@nestjs/throttler';
         R2_SECRET_ACCESS_KEY: Joi.string().optional().default(''),
         R2_BUCKET_NAME: Joi.string().optional().default('luggageshare'),
         R2_PUBLIC_URL: Joi.string().optional().default(''),
+        SUPPORT_EMAIL: Joi.string().email().optional().allow(''),
+        SUPPORT_EMAIL_APP_PASSWORD: Joi.string().optional().allow(''),
         SENTRY_DSN: Joi.string().uri().optional().default(''),
         API_PORT: Joi.number().default(3001),
       }),

@@ -76,14 +76,14 @@ export default function HelpScreen() {
         <Animated.View entering={FadeInUp.delay(530).duration(300).springify()}>
           <TouchableOpacity
             style={styles.contactCard}
-            onPress={() => Linking.openURL('mailto:help@luggageshare.com')}
+            onPress={() => Linking.openURL('mailto:luggageshare5@gmail.com')}
           >
             <View style={styles.contactIcon}>
               <Ionicons name="mail-outline" size={22} color={V2_COLORS.primary} />
             </View>
             <View style={styles.contactInfo}>
               <Text style={styles.contactLabel}>{t('help.emailSupport')}</Text>
-              <Text style={styles.contactValue}>help@luggageshare.com</Text>
+              <Text style={styles.contactValue}>luggageshare5@gmail.com</Text>
             </View>
             <Ionicons name={dirIcon('chevron-forward')} size={18} color={V2_COLORS.textMuted} />
           </TouchableOpacity>
