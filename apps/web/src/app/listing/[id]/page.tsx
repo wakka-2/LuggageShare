@@ -1,7 +1,7 @@
 'use client';
 
-import { useMemo } from 'react';
 import { useParams } from 'next/navigation';
+import { isAxiosError } from 'axios';
 import Link from 'next/link';
 import {
   Plane,
@@ -24,7 +24,6 @@ import { useListing } from '@/hooks/useListings';
 import { useListingBookings } from '@/hooks/useBookings';
 import { useAuth } from '@/hooks/useAuth';
 import { useLanguage } from '@/providers/LanguageProvider';
-import { MOCK_LISTINGS } from '@/lib/mockListings';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 
@@ -72,19 +71,16 @@ export default function ListingDetailPage() {
   const { t, lang } = useLanguage();
   const dateLocale = lang === 'ar' ? 'ar-SA' : 'en-US';
 
-  const { data: apiListing, isLoading, isError } = useListing(id);
+  const { data: apiListing, isLoading, error, refetch } = useListing(id);
+  // 400/404 mean the listing doesn't exist; anything else is a failure worth retrying.
+  const loadFailed =
+    !!error && !(isAxiosError(error) && [400, 404].includes(error.response?.status ?? 0));
 
   // Fetch bookings for this listing if the user is the carrier
   const isOwner = isAuthenticated && user?.id && apiListing?.carrierId === user.id;
   const { data: listingBookings } = useListingBookings(isOwner ? id : null, 3);
 
-  const listing = useMemo(() => {
-    if (apiListing) return apiListing;
-    if (isError || (!isLoading && !apiListing)) {
-      return MOCK_LISTINGS.find((l) => l.id === id) ?? null;
-    }
-    return null;
-  }, [apiListing, isLoading, isError, id]);
+  const listing = apiListing ?? null;
 
   const fromCode = listing
     ? listing.departureCode || listing.departureCity.slice(0, 3).toUpperCase()
@@ -109,6 +105,16 @@ export default function ListingDetailPage() {
 
         {isLoading ? (
           <DetailSkeleton />
+        ) : !listing && loadFailed ? (
+          <div className="text-center py-16" role="alert">
+            <h2 className="text-lg font-bold text-v2-text mb-4">{t('common.error')}</h2>
+            <button
+              onClick={() => refetch()}
+              className="text-v2-primary font-semibold hover:underline"
+            >
+              {t('common.retry')}
+            </button>
+          </div>
         ) : !listing ? (
           <div className="text-center py-16">
             <div className="w-16 h-16 rounded-full bg-v2-primary/10 flex items-center justify-center mx-auto mb-4">
@@ -319,7 +325,7 @@ export default function ListingDetailPage() {
 
       {/* Sticky Action Bar */}
       {listing && !isLoading && (
-        <div className="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-v2-primary/10 p-4 z-40">
+        <div className="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-v2-primary/10 p-4 z-40">
           <div className="max-w-3xl mx-auto flex gap-3">
             {isAuthenticated && user?.id === listing.carrierId ? (
               /* Owner viewing their own trip */

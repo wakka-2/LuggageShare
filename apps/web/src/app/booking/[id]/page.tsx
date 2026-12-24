@@ -35,6 +35,7 @@ import {
   useMarkInTransit,
   useMarkDelivered,
   useCancelBooking,
+  useConfirmPayment,
 } from '@/hooks/useBookings';
 import { useBookingReview, useCreateReview } from '@/hooks/useReviews';
 import { useAuth } from '@/hooks/useAuth';
@@ -148,11 +149,13 @@ function BookingDetailContent() {
   const markInTransit = useMarkInTransit();
   const markDelivered = useMarkDelivered();
   const cancelBooking = useCancelBooking();
+  const confirmPayment = useConfirmPayment();
   const createReview = useCreateReview();
 
   // Local state
   const [showCancelModal, setShowCancelModal] = useState(false);
   const [showRejectModal, setShowRejectModal] = useState(false);
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [reviewRating, setReviewRating] = useState(0);
   const [reviewComment, setReviewComment] = useState('');
   const [reviewSubmitted, setReviewSubmitted] = useState(false);
@@ -169,6 +172,9 @@ function BookingDetailContent() {
   const isPickedUp = status === 'picked_up';
   const isInTransit = status === 'in_transit';
   const isDelivered = status === 'delivered';
+  // Confirming stays possible after pickup, so a late receipt is not stuck
+  const awaitingPayment =
+    booking?.paymentStatus === 'proof_submitted' && status !== 'cancelled' && status !== 'rejected';
   const isTerminal = status === 'delivered' || status === 'cancelled' || status === 'rejected';
 
   // Any mutation in progress
@@ -179,6 +185,7 @@ function BookingDetailContent() {
     markInTransit.isPending ||
     markDelivered.isPending ||
     cancelBooking.isPending ||
+    confirmPayment.isPending ||
     createReview.isPending;
 
   /* ---- Handlers ---- */
@@ -192,6 +199,13 @@ function BookingDetailContent() {
     if (!id) return;
     rejectBooking.mutate(id, {
       onSuccess: () => setShowRejectModal(false),
+    });
+  }
+
+  function handleConfirmPayment() {
+    if (!id) return;
+    confirmPayment.mutate(id, {
+      onSettled: () => setShowPaymentModal(false),
     });
   }
 
@@ -462,7 +476,7 @@ function BookingDetailContent() {
             </div>
 
             {/* ---- Payment Status ---- */}
-            {(isPending || isAccepted) && (
+            {(isPending || isAccepted || awaitingPayment) && (
               <div className="bg-v2-amber/10 rounded-[22px] p-5 mb-6">
                 <h3 className="font-semibold text-v2-text flex items-center gap-1.5 mb-2">
                   <CreditCard className="w-4 h-4 text-v2-amber" />
@@ -484,7 +498,27 @@ function BookingDetailContent() {
                       {t('wp.submitPaymentProof')}
                     </Link>
                   )}
+                  {isCarrier && booking.paymentProofUrl && (
+                    <a
+                      href={booking.paymentProofUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-semibold text-v2-primary hover:underline"
+                    >
+                      {t('booking.viewReceipt')}
+                    </a>
+                  )}
                 </div>
+                {isCarrier && awaitingPayment && (
+                  <button
+                    onClick={() => setShowPaymentModal(true)}
+                    disabled={isMutating}
+                    className="mt-4 w-full v2-gradient-primary text-white py-3 rounded-full font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
+                  >
+                    <CheckCircle className="w-5 h-5" />
+                    {t('booking.confirmPayment')}
+                  </button>
+                )}
               </div>
             )}
 
@@ -588,7 +622,8 @@ function BookingDetailContent() {
               markPickedUp.isError ||
               markInTransit.isError ||
               markDelivered.isError ||
-              cancelBooking.isError) && (
+              cancelBooking.isError ||
+              confirmPayment.isError) && (
               <div className="bg-v2-secondary/10 rounded-[22px] p-4 mb-6 flex items-center gap-3">
                 <AlertTriangle className="w-5 h-5 text-v2-secondary flex-shrink-0" />
                 <p className="text-sm text-v2-secondary">{t('booking.bookingUpdateError')}</p>
@@ -600,7 +635,7 @@ function BookingDetailContent() {
 
       {/* ---- Sticky Action Bar ---- */}
       {booking && !isLoading && !isTerminal && (
-        <div className="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-v2-primary/10 p-4 z-40">
+        <div className="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-v2-primary/10 p-4 z-40">
           <div className="max-w-3xl mx-auto flex gap-3" dir="rtl">
             {/* Chat button */}
             <Link
@@ -722,7 +757,7 @@ function BookingDetailContent() {
 
       {/* ---- Delivered: Chat link at bottom ---- */}
       {booking && isDelivered && (
-        <div className="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-v2-primary/10 p-4 z-40">
+        <div className="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg border-t border-v2-primary/10 p-4 z-40">
           <div className="max-w-3xl mx-auto flex gap-3" dir="rtl">
             <Link
               href={`/chat/${booking.id}`}
@@ -795,6 +830,39 @@ function BookingDetailContent() {
                 <Loader2 className="w-5 h-5 animate-spin" />
               ) : (
                 t('booking.yesReject')
+              )}
+            </button>
+          </div>
+        </div>
+      </Modal>
+
+      {/* ---- Confirm Payment Modal ---- */}
+      <Modal
+        isOpen={showPaymentModal}
+        onClose={() => setShowPaymentModal(false)}
+        title={t('booking.confirmPaymentTitle')}
+      >
+        <div className="text-center">
+          <div className="w-14 h-14 rounded-full bg-v2-mint/15 flex items-center justify-center mx-auto mb-4">
+            <CreditCard className="w-7 h-7 text-v2-mint" />
+          </div>
+          <p className="text-v2-text-soft mb-6">{t('booking.confirmPaymentMessage')}</p>
+          <div className="flex gap-3">
+            <button
+              onClick={() => setShowPaymentModal(false)}
+              className="flex-1 py-3 rounded-full border-2 border-v2-primary/20 text-v2-text font-semibold hover:bg-v2-bg transition-all"
+            >
+              {t('common.cancel')}
+            </button>
+            <button
+              onClick={handleConfirmPayment}
+              disabled={confirmPayment.isPending}
+              className="flex-1 py-3 rounded-full v2-gradient-primary text-white font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
+            >
+              {confirmPayment.isPending ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : (
+                t('common.confirm')
               )}
             </button>
           </div>

@@ -19,7 +19,21 @@
     "verified": "Verified",
     "offline": "You are offline",
     "back": "Back",
-    "goBack": "Go Back"
+    "goBack": "Go Back",
+    "goHome": "Go to home",
+    "keepIt": "Keep it",
+    "step": "Step",
+    "next": "Next",
+    "browse": "Browse flights"
+  },
+  "pwa": {
+    "close": "Close",
+    "iosTitle": "Add LuggageShare to your home screen",
+    "iosTapShare": "Tap the share button",
+    "iosThenAdd": "then choose “Add to Home Screen”",
+    "title": "Install LuggageShare as an app",
+    "desc": "Faster access from your home screen, without opening the browser",
+    "install": "Install app"
   },
   "tabs": {
     "home": "Home",
@@ -85,13 +99,16 @@
     "filtered": "Filtered",
     "noListings": "No listings found",
     "noListingsDescription": "Try adjusting your search filters or browse all listings",
+    "emptyTitle": "No trips posted yet",
+    "emptyDesc": "Flying soon? Post your trip, set your price per kg and earn from your spare luggage space.",
     "noListingsDescriptionShort": "Try adjusting your search filters",
     "clearFilters": "Clear filters",
     "prev": "Previous",
     "next": "Next",
     "allTab": "All",
     "offersTab": "Offers",
-    "requestsTab": "Requests"
+    "requestsTab": "Requests",
+    "goHome": "Home"
   },
   "status": {
     "pending": "Pending",
@@ -118,7 +135,10 @@
     "statusInTransit": "In Transit",
     "statusDelivered": "Delivered",
     "statusRejected": "Rejected",
-    "statusCancelled": "Cancelled"
+    "statusCancelled": "Cancelled",
+    "bookingsTab": "Bookings",
+    "flightsTab": "My flights",
+    "offersTab": "My offers"
   },
   "messages": {
     "title": "Messages",
@@ -161,7 +181,7 @@
     "tosBody": "By using LuggageShare, you agree to follow our community guidelines and applicable laws. Please review the key terms below before accepting.",
     "tosUserResponsibilities": "You are responsible for ensuring items you carry or send comply with airline and customs regulations.",
     "tosProhibitedItems": "Prohibited items include hazardous materials, illegal goods, and items restricted by airline policy.",
-    "tosPaymentTerms": "Payments are processed through the platform. Carriers receive payment after successful delivery confirmation.",
+    "tosPaymentTerms": "Senders pay the carrier directly by bank transfer and upload the receipt. LuggageShare does not hold the money. A service fee is deducted from the carrier's in-app credit on delivery.",
     "acceptTos": "I Accept the Terms of Service",
     "tosAccepted": "Terms of Service accepted successfully",
     "tosAcceptFailed": "Failed to accept Terms of Service",
@@ -311,6 +331,7 @@
     "paymentConfirmed": "Payment confirmed",
     "paymentAwaitingConfirmation": "Awaiting confirmation",
     "paymentNotPaid": "Not paid yet",
+    "viewReceipt": "View receipt",
     "bookingDate": "Booking Date",
     "pricePerKg": "Price per kg",
     "currency": "Currency",
@@ -322,7 +343,6 @@
     "cancelConfirmMessage": "Are you sure you want to cancel this booking? This action cannot be undone.",
     "rejectConfirmMessage": "Are you sure you want to reject this booking?",
     "yesReject": "Yes, Reject",
-    "itemValue": "Value",
     "fileDispute": "File a Dispute"
   },
   "wallet": {
@@ -417,10 +437,10 @@
     "fromLabel": "From:",
     "toLabel": "To:",
     "clearAll": "Clear all",
-    "routeRuhDxb": "Riyadh \u2192 Dubai",
-    "routeJedCai": "Jeddah \u2192 Cairo",
-    "routeDmmBah": "Dammam \u2192 Bahrain",
-    "routeRuhAmm": "Riyadh \u2192 Amman",
+    "routeRuhDxb": "Riyadh → Dubai",
+    "routeJedCai": "Jeddah → Cairo",
+    "routeDmmBah": "Dammam → Bahrain",
+    "routeRuhAmm": "Riyadh → Amman",
     "result": "result",
     "swapCities": "Swap cities"
   },
@@ -448,7 +468,7 @@
     "isInsured": "Is my item insured?",
     "isInsuredAnswer": "Items are covered by the declared value during transport. We recommend accurately declaring item values when creating a booking.",
     "howGetPaid": "How do I get paid as a carrier?",
-    "howGetPaidAnswer": "Payment is released to your wallet after the sender confirms delivery. You can then transfer the balance to your bank account."
+    "howGetPaidAnswer": "The sender transfers the agreed amount directly to you after you accept the booking, then uploads the receipt. Check that the money has arrived before you take the items. LuggageShare does not hold the money, and a service fee is deducted from your in-app credit on delivery."
   },
   "verification": {
     "identityVerified": "Identity Verified",
@@ -477,7 +497,13 @@
     "notifications": "Notifications",
     "pushNotifications": "Push Notifications",
     "about": "About",
-    "version": "Version"
+    "version": "Version",
+    "account": "Account",
+    "deleteAccount": "Delete account",
+    "deleteAccountTitle": "Delete your account?",
+    "deleteAccountMessage": "This permanently removes your profile and personal data, signs you out everywhere, and cancels your open trips, bookings and offers. Remaining credits are forfeited. This cannot be undone.",
+    "deleteAccountConfirm": "Delete",
+    "deleteAccountBlocked": "You have deliveries in progress. Complete or cancel them before deleting your account."
   },
   "web": {
     "sidebar": {
@@ -525,7 +551,11 @@
     "reservations": "Reservations",
     "signInToBook": "Sign in to book",
     "switchLang": "عربي",
-    "appName": "LuggageShare"
+    "appName": "LuggageShare",
+    "home": "Home",
+    "back": "Back",
+    "booking": "Booking",
+    "listing": "Trip"
   },
   "reservations": {
     "title": "Reservations",
@@ -551,7 +581,8 @@
     "connected": "Connected",
     "disconnected": "Disconnected",
     "typing": "Typing...",
-    "sendImage": "Send image"
+    "sendImage": "Send image",
+    "messagePlaceholder": "Type a message…"
   },
   "wp": {
     "back": "Back",
@@ -616,8 +647,9 @@
     "footerTerms": "Terms of Service",
     "footerPrivacy": "Privacy Policy",
     "footerProhibitedItems": "Prohibited Items",
-    "footerCopyright": "© 2026 {{brand}} - LuggageShare. {{rights}}.",
-    "footerTwitter": "Twitter",
+    "footerCopyright": "© 2026 LuggageShare. {{rights}}.",
+    "footerTikTok": "TikTok",
+    "footerX": "X",
     "footerInstagram": "Instagram",
     "quickLinks": "Quick Links",
     "support": "Support",
@@ -638,7 +670,7 @@
     "step2Title": "Receive requests",
     "step2Desc": "Senders will request to book space in your luggage",
     "step3Title": "Deliver and earn",
-    "step3Desc": "Deliver the items and get paid securely",
+    "step3Desc": "Agree on payment with the sender, then deliver the items",
     "step4Title": "Receive and rate",
     "step4Desc": "The recipient receives the items and leaves a rating",
     "howItWorksSubtitle": "Simple steps to send your items safely and affordably",
@@ -742,7 +774,9 @@
     "paymentStatusInTransit": "In Transit",
     "paymentStatusDelivered": "Delivered",
     "paymentStatusCancelled": "Cancelled",
-    "reviewsDesc": "See your ratings and feedback"
+    "reviewsDesc": "See your ratings and feedback",
+    "settingsDesc": "Language and notifications",
+    "verificationDesc": "Verify your identity"
   },
   "dispute": {
     "title": "File a Dispute",
@@ -847,7 +881,8 @@
     "viewMyFlights": "View My Flights",
     "create": "Post a Flight",
     "post": "Post Flight",
-    "next": "Next"
+    "next": "Next",
+    "noFlightsDesc": "Post a flight to start receiving offers from senders."
   },
   "offer": {
     "myOffers": "My Offers",
@@ -893,7 +928,21 @@
     "priceRequired": "Please enter your offered price",
     "submitted": "Offer Submitted!",
     "submittedDescription": "Your offer has been sent to the carrier. You'll be notified when it's accepted.",
-    "submitOfferBtn": "Submit Offer"
+    "submitOfferBtn": "Submit Offer",
+    "noOffersDesc": "Browse flights and make an offer to start shipping.",
+    "bookingCreated": "Booking created",
+    "viewFlight": "View flight",
+    "awaitingResponse": "Awaiting the traveler's response",
+    "acceptConfirm": "Accept this offer and create a booking?",
+    "rejectConfirm": "Reject this offer?",
+    "senderNote": "Sender note",
+    "chatEmpty": "No messages yet. Start negotiating with the other party.",
+    "closed": "This offer is closed. Chat is read-only.",
+    "itemPhotos": "Item photos (optional)",
+    "addPhoto": "Add",
+    "photoHint": "Add up to 3 photos of your items to help the carrier",
+    "photoUploadError": "Upload failed",
+    "ownFlightError": "You can't make an offer on your own flight."
   },
   "wizard": {
     "routeTitle": "Where are you traveling?",
@@ -937,18 +986,17 @@
   },
   "pages": {
     "termsTitle": "Terms of Service",
-    "termsLastUpdated": "Last updated: March 2026",
+    "termsLastUpdated": "Last updated: December 2026",
     "termsIntro": "Welcome to LuggageShare. By using our platform, you agree to these terms. Please read them carefully.",
     "termsEligibility": "You must be at least 18 years old to use LuggageShare. You are responsible for maintaining the confidentiality of your account.",
     "termsServices": "LuggageShare connects travelers with spare luggage capacity to senders who need to deliver items. We act as a platform facilitator, not a logistics company.",
     "termsBookings": "When a booking is confirmed, both parties agree to follow through. Cancellations should be made with reasonable notice. Repeated cancellations may result in account restrictions.",
-    "termsPayments": "Payments are processed securely through the platform. Carriers receive payment after successful delivery confirmation. LuggageShare charges a service fee on each transaction.",
+    "termsPayments": "Senders pay carriers directly by bank transfer. LuggageShare does not process, hold or guarantee these payments. The sender uploads the transfer receipt, and the carrier is responsible for checking that the money has arrived. LuggageShare deducts a service fee from the carrier's in-app credit when a delivery is completed.",
     "termsProhibited": "Users must not transport prohibited, illegal, or dangerous items. Both carriers and senders are responsible for ensuring compliance with local and international regulations.",
     "termsLiability": "LuggageShare is not liable for items lost, damaged, or delayed during transport. We encourage all users to communicate clearly and use the platform's insurance options when available.",
     "termsTermination": "We reserve the right to suspend or terminate accounts that violate these terms or engage in fraudulent behavior.",
     "termsChanges": "We may update these terms from time to time. Continued use of the platform constitutes acceptance of the updated terms.",
     "termsContact": "If you have questions about these terms, contact us at help@luggageshare.com",
-
     "privacyTitle": "Privacy Policy",
     "privacyLastUpdated": "Last updated: March 2026",
     "privacyIntro": "Your privacy matters to us. This policy explains how we collect, use, and protect your personal data.",
@@ -960,7 +1008,6 @@
     "privacyCookies": "We use essential cookies for authentication and preferences. No third-party tracking cookies are used.",
     "privacyRetention": "We retain your data for as long as your account is active. After account deletion, data is removed within 30 days.",
     "privacyContact": "For privacy questions, contact us at privacy@luggageshare.com",
-
     "contactTitle": "Contact & Support",
     "contactIntro": "Submit a support ticket and we'll get back to you within 24 hours.",
     "contactEmail": "Email",
@@ -973,7 +1020,6 @@
     "contactHoursValue": "Sunday – Thursday, 9:00 AM – 6:00 PM (Arabia Standard Time)",
     "contactOffice": "Office",
     "contactOfficeValue": "Riyadh, Saudi Arabia",
-
     "ticketName": "Your Name",
     "ticketNamePlaceholder": "Enter your name",
     "ticketEmail": "Email Address",
@@ -1003,14 +1049,12 @@
     "ticketCreated": "Created",
     "ticketViewTickets": "View My Tickets",
     "ticketOrEmail": "Or email us directly at",
-
     "aboutTitle": "About Us",
     "aboutIntro": "LuggageShare is a Saudi-based platform that connects travelers who have spare luggage space with people who need to send items.",
     "aboutMission": "Our mission is to make sending items between cities affordable, convenient, and community-driven. Instead of expensive courier services, why not share space with someone already traveling your route?",
     "aboutHow": "Travelers post their upcoming trips and available luggage capacity. Senders browse trips, request bookings, and coordinate directly with carriers through our secure chat. After delivery, both parties rate each other to build trust in the community.",
-    "aboutValues": "We believe in trust, transparency, and community. Every user goes through identity verification, and our review system helps maintain a safe and reliable platform.",
+    "aboutValues": "We believe in trust, transparency, and community. Our review system helps maintain a safe and reliable platform.",
     "aboutTeam": "Built by a small team in Riyadh, we're passionate about solving everyday logistics challenges through peer-to-peer sharing.",
-
     "howItWorksTitle": "How It Works",
     "howItWorksIntro": "LuggageShare makes it easy to send items between cities. Here's how:",
     "howStep1Title": "1. Post Your Trip",
@@ -1020,10 +1064,9 @@
     "howStep3Title": "3. Chat & Coordinate",
     "howStep3Desc": "Use our secure in-app chat to discuss pickup and delivery details. Share photos of your items for transparency.",
     "howStep4Title": "4. Deliver & Earn",
-    "howStep4Desc": "The carrier delivers the items. Once the sender confirms delivery, the carrier gets paid securely through the platform.",
+    "howStep4Desc": "The sender pays the carrier directly by bank transfer and uploads the receipt. The carrier checks that the money has arrived, then delivers the items.",
     "howStep5Title": "5. Rate & Review",
     "howStep5Desc": "Both parties rate each other after delivery. Reviews help build a trusted community.",
-
     "helpTitle": "Help Center",
     "helpIntro": "Find answers to common questions below. Can't find what you're looking for? Contact us at help@luggageshare.com.",
     "helpQ1": "How do I create an account?",
@@ -1033,28 +1076,25 @@
     "helpQ3": "How do I send an item?",
     "helpA3": "Browse available trips on the home page, click on one that matches your route, and send a booking request with your item details and weight.",
     "helpQ4": "How does payment work?",
-    "helpA4": "After your booking is accepted, you pay through the platform via bank transfer. Upload a payment receipt as proof. The carrier receives payment after confirming delivery.",
+    "helpA4": "After your booking is accepted, agree on the transfer details with the carrier in chat and pay them directly by bank transfer. Then upload the receipt so the carrier can check it. LuggageShare does not hold the payment.",
     "helpQ5": "What if my item is lost or damaged?",
     "helpA5": "Contact us immediately through the app or at help@luggageshare.com. We'll investigate and help resolve the issue. We strongly recommend communicating item details clearly and taking photos before handoff.",
     "helpQ6": "How do I cancel a booking?",
     "helpA6": "Go to your booking page and cancel from there. Please cancel with reasonable notice. Repeated cancellations may affect your account standing.",
-
     "safetyTitle": "Safety",
     "safetyIntro": "Your safety is our top priority. Here's how we keep the LuggageShare community secure.",
-    "safetyVerification": "All users sign in with verified Google accounts. We encourage completing your profile with a real photo and name to build trust.",
+    "safetyVerification": "You can sign in with Google or email. We encourage completing your profile with a real photo and name to build trust.",
     "safetyReviews": "Our review and rating system lets you see other users' track records before booking. Check ratings and reviews to make informed decisions.",
     "safetyChat": "All communication happens through our secure in-app chat. This protects your personal contact info and creates a record of agreements.",
-    "safetyPayments": "Payments go through the platform, not directly between users. Carriers receive payment only after delivery is confirmed.",
+    "safetyPayments": "Payments go directly between users. LuggageShare does not hold or guarantee the money. Check the carrier's profile and reviews and agree on everything in chat before you transfer, and keep your receipt. Carriers should check that the money has arrived before taking the items.",
     "safetyTips": "Meet in public places for handoffs. Take photos of items before and after. Communicate clearly about item contents. Trust your instincts — if something feels wrong, don't proceed.",
     "safetyReport": "If you encounter suspicious behavior, report it immediately through the app or contact help@luggageshare.com. We take all reports seriously.",
-
     "careersTitle": "Careers",
     "careersIntro": "We're building the future of peer-to-peer luggage sharing. Join our small but ambitious team in Riyadh.",
     "careersWhy": "At LuggageShare, you'll work on real problems that affect everyday people. We move fast, ship often, and value ownership. Every team member has a direct impact on the product.",
     "careersCulture": "We're a remote-friendly team that values clear communication, continuous learning, and work-life balance. We believe great products come from happy, empowered teams.",
     "careersOpen": "We're always looking for talented people in engineering, design, and operations. Even if we don't have an open position listed, we'd love to hear from you.",
     "careersApply": "Send your CV and a brief introduction to careers@luggageshare.com",
-
     "prohibitedTitle": "Prohibited Items",
     "prohibitedIntro": "For everyone's safety, the following items are strictly prohibited from being transported through LuggageShare:",
     "prohibitedList1": "Explosives, firearms, and weapons of any kind",

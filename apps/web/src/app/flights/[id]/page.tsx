@@ -455,7 +455,7 @@ export default function FlightDetailPage() {
       </main>
 
       {/* Sticky action bar */}
-      <div className="fixed bottom-0 inset-x-0 bg-white/90 backdrop-blur-md border-t border-v2-primary/10 px-4 py-3 z-30">
+      <div className="fixed bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 inset-x-0 bg-white/90 backdrop-blur-md border-t border-v2-primary/10 px-4 py-3 z-30">
         <div className="max-w-2xl mx-auto flex gap-3">
           {isOwner ? (
             <>

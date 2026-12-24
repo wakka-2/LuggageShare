@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import {
   Plane,
@@ -11,7 +11,6 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { useListings } from '@/hooks/useListings';
-import { MOCK_LISTINGS } from '@/lib/mockListings';
 import { useLanguage } from '@/providers/LanguageProvider';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -38,6 +37,7 @@ export default function HomePage() {
     data: apiResult,
     isLoading,
     isError,
+    refetch,
   } = useListings({
     from: from || undefined,
     to: to || undefined,
@@ -49,18 +49,10 @@ export default function HomePage() {
 
   const hasFilters = from || to || date;
 
-  const listings = useMemo(() => {
-    if (apiResult && apiResult.data.length > 0) return apiResult.data;
-    if (hasFilters) return apiResult?.data ?? [];
-    if (isError || (!isLoading && (!apiResult || apiResult.data.length === 0))) {
-      return MOCK_LISTINGS;
-    }
-    return [];
-  }, [apiResult, isLoading, isError, hasFilters]);
+  const listings = apiResult?.data ?? [];
 
   const totalPages = apiResult?.meta?.totalPages ?? 1;
   const total = apiResult?.meta?.total ?? listings.length;
-  const isMock = !apiResult || (apiResult.data.length === 0 && !hasFilters);
 
   const handleClearFilters = () => {
     setFrom('');
@@ -212,6 +204,16 @@ export default function HomePage() {
                   <TripCardSkeleton key={i} />
                 ))}
               </div>
+            ) : isError ? (
+              <div className="text-center py-16" role="alert">
+                <h3 className="text-lg font-bold text-v2-text mb-4">{t('common.error')}</h3>
+                <button
+                  onClick={() => refetch()}
+                  className="text-v2-primary font-semibold hover:underline"
+                >
+                  {t('common.retry')}
+                </button>
+              </div>
             ) : listings.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {listings.map((listing) => (
@@ -223,15 +225,26 @@ export default function HomePage() {
                 <div className="w-16 h-16 rounded-full bg-v2-primary/10 flex items-center justify-center mx-auto mb-4">
                   <SearchX className="w-8 h-8 text-v2-primary" />
                 </div>
-                <h3 className="text-lg font-bold text-v2-text mb-2">{t('home.noListings')}</h3>
-                <p className="text-v2-text-soft mb-4">{t('home.noListingsDescription')}</p>
-                {hasFilters && (
+                <h3 className="text-lg font-bold text-v2-text mb-2">
+                  {t(hasFilters ? 'home.noListings' : 'home.emptyTitle')}
+                </h3>
+                <p className="text-v2-text-soft mb-4">
+                  {t(hasFilters ? 'home.noListingsDescription' : 'home.emptyDesc')}
+                </p>
+                {hasFilters ? (
                   <button
                     onClick={handleClearFilters}
                     className="text-v2-primary font-semibold hover:underline"
                   >
                     {t('home.clearFilters')}
                   </button>
+                ) : (
+                  <Link
+                    href="/listing/create"
+                    className="inline-block bg-v2-mint text-white px-6 py-3 rounded-full font-semibold hover:shadow-bubble-sm transition-all"
+                  >
+                    {t('wp.addYourTrip')}
+                  </Link>
                 )}
               </div>
             )}
@@ -239,7 +252,7 @@ export default function HomePage() {
         </section>
 
         {/* Pagination */}
-        {!isLoading && !isMock && totalPages > 1 && (
+        {!isLoading && totalPages > 1 && (
           <section className="px-4 pb-8">
             <div className="max-w-6xl mx-auto flex items-center justify-center gap-2">
               <button

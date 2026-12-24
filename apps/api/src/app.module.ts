@@ -20,6 +20,7 @@ import { TicketsModule } from './modules/tickets/tickets.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { RealtimeModule } from './common/realtime/realtime.module';
 import { HealthController } from './health.controller';
+import { StatsController } from './stats.controller';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard } from '@nestjs/throttler';
 
@@ -36,6 +37,8 @@ import { ThrottlerGuard } from '@nestjs/throttler';
         JWT_EXPIRES_IN: Joi.string().default('1h'),
         JWT_REFRESH_EXPIRES_IN: Joi.string().default('7d'),
         GOOGLE_CLIENT_ID: Joi.string().optional(),
+        GOOGLE_IOS_CLIENT_ID: Joi.string().optional(),
+        GOOGLE_ANDROID_CLIENT_ID: Joi.string().optional(),
         APPLE_CLIENT_ID: Joi.string().optional(),
         CORS_ORIGINS: Joi.string().when('NODE_ENV', {
           is: 'production',
@@ -105,7 +108,7 @@ import { ThrottlerGuard } from '@nestjs/throttler';
     UploadsModule,
     TicketsModule,
   ],
-  controllers: [HealthController],
+  controllers: [HealthController, StatsController],
   providers: [
     {
       provide: APP_GUARD,
